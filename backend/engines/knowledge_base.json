@@ -1,0 +1,17 @@
+{
+ "U-01":{"purpose":"root 직접 SSH 로그인 제한","target":"sshd 유효 설정","paths":["/etc/ssh/sshd_config"],"check":"Include 및 Match 조건을 포함한 PermitRootLogin 유효값 확인"},
+ "U-02":{"purpose":"추측하기 쉬운 신규 비밀번호 방지","target":"Ubuntu PAM pwquality 정책","paths":["/etc/security/pwquality.conf","/etc/pam.d/common-password"],"check":"활성 PAM 경로와 minlen 및 문자군 credit 확인; 기존 비밀번호 길이는 단정 금지"},
+ "U-03":{"purpose":"반복 로그인 실패 제한","target":"활성 PAM 잠금 정책","paths":["/etc/pam.d/common-auth","/etc/security/faillock.conf"],"check":"실제 로그인 경로와 deny 유효값 확인"},
+ "U-47":{"purpose":"장기간 동일 비밀번호 사용 제한","target":"PASS_MAX_DAYS","paths":["/etc/login.defs","/etc/shadow"],"check":"신규 계정 기본값 90일 이하 및 기존 계정 chage 적용값 별도 확인"},
+ "U-48":{"purpose":"반복 비밀번호 변경을 통한 비밀번호 이력 정책 우회 완화","target":"PASS_MIN_DAYS","paths":["/etc/login.defs","/etc/shadow"],"check":"신규 기본값 1일 이상 및 기존 계정 chage 적용값 확인; 이력 정책 활성 여부 별도 확인"},
+ "U-05":{"purpose":"root PATH의 신뢰하지 않는 경로 실행 방지","target":"root PATH","paths":[],"check":"현재 디렉터리 및 빈 PATH 요소와 경로별 쓰기 권한 확인"},
+ "U-07":{"purpose":"계정 정보 파일 무단 변경 방지","target":"계정 정보 파일","paths":["/etc/passwd"],"check":"root 소유 및 프로젝트 기준 644 이하 확인"},
+ "U-08":{"purpose":"비밀번호 해시 정보 접근 제한","target":"비밀번호 해시 파일","paths":["/etc/shadow"],"check":"root 소유 및 프로젝트 기준 640 이하 확인"},
+ "U-11":{"purpose":"로그 서비스 설정 정보의 불필요한 노출 제한","target":"rsyslog 설정 파일 (로그 데이터 파일 아님)","paths":["/etc/rsyslog.conf"],"check":"root 소유 유지, 현재 644이면 프로젝트 기준 640으로 조정 후 확인"},
+ "U-18":{"purpose":"불필요한 인바운드 접근 제한","target":"실제 방화벽 정책","paths":[],"check":"UFW/nftables/iptables INPUT 유효 정책 및 허용 IP·포트 확인"},
+ "U-19":{"purpose":"불필요한 사용자 정보 조회 서비스 제거","target":"Finger 서비스","paths":[],"check":"서비스 활성 상태 및 실제 리스닝 확인"},
+ "U-20":{"purpose":"인증 없는 FTP 접근 제한","target":"FTP 익명 접근 정책","paths":["/etc/vsftpd.conf","/etc/proftpd/proftpd.conf"],"check":"설치된 FTP 서버 종류와 익명 접근 유효값 확인"},
+ "U-60":{"purpose":"평문 원격 접속 방지","target":"SSH 및 Telnet 서비스","paths":[],"check":"실제 리스닝과 서비스 활성 상태 확인"},
+ "U-43":{"purpose":"보안 로그의 정기적 검토 및 보고","target":"운영 절차와 증적","paths":["/var/log/auth.log"],"check":"로그 존재만으로 정기 검토를 단정하지 말고 검토 기록 확보"},
+ "U-72":{"purpose":"필수 인증 로그 기록 확보","target":"rsyslog 정책","paths":["/etc/rsyslog.conf","/etc/rsyslog.d/50-default.conf"],"check":"auth/authpriv 정책 및 실제 로그 기록 확인"}
+}

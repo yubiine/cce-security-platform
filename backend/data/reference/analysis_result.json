@@ -1,0 +1,159 @@
+{
+  "scan_metadata": {
+    "target_host": "lima-cce-lab-01",
+    "os": "Ubuntu 24.04.5 LTS",
+    "scan_time": "2026-12-08 08:48:42",
+    "scanner_author": "B",
+    "scanner_version": "2.1"
+  },
+  "model": "qwen2.5:1.5b",
+  "analyses": [
+    {
+      "item_id": "U-01",
+      "title": "root 계정 원격 접속 제한",
+      "status": "취약",
+      "current_value": "PermitRootLogin no 미명시 (기본값 prohibit-password 적용 중)",
+      "standard_value": "PermitRootLogin no",
+      "evidence": "sshd -T / /etc/ssh/sshd_config",
+      "analysis_method": "ollama_grounded",
+      "decision": "analyzed",
+      "cause": "스캐너가 확인한 SSH 설정에서 PermitRootLogin no 명시를 찾지 못했습니다.",
+      "remediation": [
+        "프로젝트 기준에 맞춰 실제 적용되는 SSH 설정에 PermitRootLogin no를 지정하세요."
+      ],
+      "additional_checks": [
+        "Include와 Match를 반영한 SSH 실제 적용값을 별도로 확인하세요."
+      ]
+    },
+    {
+      "item_id": "U-02",
+      "title": "패스워드 복잡성 설정",
+      "status": "취약",
+      "current_value": "pam_pwquality 복잡성 세부 옵션(minlen>=8, credit<0) 미설정",
+      "standard_value": "최소 길이 8자리 이상, 영문/숫자/특수문자 조합(credit<0)",
+      "evidence": "/etc/security/pwquality.conf, /etc/pam.d/common-password",
+      "analysis_method": "ollama_grounded",
+      "decision": "analyzed",
+      "cause": "스캐너가 검사한 설정에서 최소 길이와 문자군 제약 옵션을 찾지 못했습니다.",
+      "remediation": [
+        "활성 PAM 비밀번호 정책에 pam_pwquality를 적용하고, 최소 길이 8자 이상과 프로젝트 기준의 문자군 제약을 설정하세요."
+      ],
+      "additional_checks": [
+        "PAM 비밀번호 스택과 추가 설정 파일을 포함해 실제로 적용되는 복잡성 정책을 확인하세요."
+      ]
+    },
+    {
+      "item_id": "U-03",
+      "title": "계정 잠금 임계값 설정",
+      "status": "취약",
+      "current_value": "유효한 로그인 실패 임계값(deny<=5) 설정 없음",
+      "standard_value": "로그인 실패 5회 이하 시 계정 잠금",
+      "evidence": "/etc/pam.d/common-auth",
+      "analysis_method": "ollama_grounded",
+      "decision": "analyzed",
+      "cause": "스캐너가 /etc/pam.d/common-auth의 활성 설정에서 기준을 충족하는 로그인 실패 임계값을 찾지 못했습니다.",
+      "remediation": [
+        "실제 인증 경로에 계정 잠금 정책이 적용되지 않았다면 PAM 계정 잠금 임계값을 1~5회로 설정하세요."
+      ],
+      "additional_checks": [
+        "다른 PAM 구성 및 faillock 설정까지 확인해 현재 로그인 경로에 적용되는 임계값을 확인하세요."
+      ]
+    },
+    {
+      "item_id": "U-47",
+      "title": "패스워드 최대 사용기간 설정",
+      "status": "취약",
+      "current_value": "login.defs PASS_MAX_DAYS=99999일 (기준: 90일 이하)",
+      "standard_value": "90일 이하 설정 (신규 및 기존 계정 모두 적용)",
+      "evidence": "/etc/login.defs, /etc/shadow",
+      "analysis_method": "ollama_grounded",
+      "decision": "analyzed",
+      "cause": "/etc/login.defs의 PASS_MAX_DAYS 값은 99999일이며 프로젝트 최대 기준인 90일을 초과합니다.",
+      "remediation": [
+        "/etc/login.defs에서 PASS_MAX_DAYS 값이 90일 이하 조건을 충족하도록 조정하세요."
+      ],
+      "additional_checks": [
+        "기존 계정에 적용된 사용기간은 별도로 확인하고, 기준을 벗어난 계정은 개별 조정하세요."
+      ]
+    },
+    {
+      "item_id": "U-48",
+      "title": "패스워드 최소 사용기간 설정",
+      "status": "취약",
+      "current_value": "login.defs PASS_MIN_DAYS=0일 (기준: 1일 이상)",
+      "standard_value": "1일 이상 설정 (신규 및 기존 계정 모두 적용)",
+      "evidence": "/etc/login.defs, /etc/shadow",
+      "analysis_method": "ollama_grounded",
+      "decision": "analyzed",
+      "cause": "/etc/login.defs의 PASS_MIN_DAYS 값은 0일이며 프로젝트 최소 기준인 1일에 미달합니다.",
+      "remediation": [
+        "/etc/login.defs에서 PASS_MIN_DAYS 값이 1일 이상 조건을 충족하도록 조정하세요."
+      ],
+      "additional_checks": [
+        "기존 계정에 적용된 사용기간은 별도로 확인하고, 기준을 벗어난 계정은 개별 조정하세요."
+      ]
+    },
+    {
+      "item_id": "U-05",
+      "title": "root 홈, 패스 디렉터리 권한 및 패스 설정",
+      "status": "수동확인필요",
+      "current_value": "root 계정 PATH 직접 조회 권한 부족 (sudo root 환경변수 수동확인 필요)",
+      "standard_value": "root PATH 환경변수 내 '.' 또는 '::' 미포함",
+      "evidence": "root $PATH",
+      "analysis_method": "evidence_gate",
+      "decision": "needs_review",
+      "cause": null,
+      "remediation": [],
+      "additional_checks": [
+        "관리자 권한으로 root의 실제 PATH를 조회해 현재 디렉터리 또는 빈 경로 요소가 포함되는지 확인하세요."
+      ]
+    },
+    {
+      "item_id": "U-11",
+      "title": "/etc/(r)syslog.conf 파일 소유자 및 권한 설정",
+      "status": "취약",
+      "current_value": "UID=0, 권한=0o644 (기준: root, 0o640 이하)",
+      "standard_value": "root 소유, 권한 640 이하",
+      "evidence": "/etc/rsyslog.conf",
+      "analysis_method": "ollama_grounded",
+      "decision": "analyzed",
+      "cause": "/etc/rsyslog.conf 점검 결과 현재 권한 644에 프로젝트 기준 640이 허용하지 않는 권한이 포함되어 있습니다.",
+      "remediation": [
+        "/etc/rsyslog.conf의 권한을 640으로 설정하세요."
+      ],
+      "additional_checks": [
+        "설정 변경 후 파일 소유자와 실제 권한이 프로젝트 기준을 충족하는지 확인하세요."
+      ]
+    },
+    {
+      "item_id": "U-18",
+      "title": "접속 IP 및 포트 제한 (방화벽)",
+      "status": "점검오류",
+      "current_value": "방화벽(ufw/nftables/iptables) 정책 조회 권한 부족 (sudo 권한 필요)",
+      "standard_value": "방화벽 활성화 및 인바운드 기본 차단·허용 IP/포트 접근통제 적용",
+      "evidence": "ufw status verbose / nft list ruleset / iptables -L INPUT",
+      "analysis_method": "evidence_gate",
+      "decision": "needs_review",
+      "cause": null,
+      "remediation": [],
+      "additional_checks": [
+        "관리자에게 UFW 및 nftables의 활성 규칙과 허용 IP·포트를 읽기 전용으로 확인해 달라고 요청하세요."
+      ]
+    },
+    {
+      "item_id": "U-43",
+      "title": "로그의 정기적 검토 및 보고",
+      "status": "수동확인필요",
+      "current_value": "rsyslog 가동 및 /var/log/auth.log 생성 확인 (정기 검토·보고 이력 수동확인 필요)",
+      "standard_value": "주요 로그 기록 활성화 및 정기적 로그 검토·보고 수행",
+      "evidence": "/var/log/auth.log, systemctl status rsyslog",
+      "analysis_method": "evidence_gate",
+      "decision": "needs_review",
+      "cause": null,
+      "remediation": [],
+      "additional_checks": [
+        "최근 로그 검토·보고 기록을 확인해 정기적으로 수행되는지 검증하세요."
+      ]
+    }
+  ]
+}

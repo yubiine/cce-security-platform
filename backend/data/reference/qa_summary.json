@@ -1,0 +1,15 @@
+{
+  "scanner_version": "2.2",
+  "source_scan_time": "2026-12-14 08:34:51",
+  "retest_scan_time": "2026-12-14 14:48:09",
+  "total_items": 15,
+  "matched_items": 15,
+  "mismatched_items": 0,
+  "match_rate": 100.0,
+  "interpretation": "판정 재현성 지표이며 진단 정확도 검증을 의미하지 않음.",
+  "known_limits": [
+    "U-05: root PATH 확인 권한 부족으로 수동확인필요 유지",
+    "U-18: 방화벽 조회 권한 및 INPUT 체인 분석 한계로 점검오류 유지. Tailscale 규칙만으로 전체 방화벽 양호 판정 불가",
+    "U-43: 로그 정기 검토·보고 이력은 운영 증적이 필요하여 수동확인필요 유지"
+  ]
+}

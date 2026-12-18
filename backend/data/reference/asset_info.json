@@ -1,0 +1,11 @@
+{
+  "asset_id": "SV-01",
+  "host": "lima-cce-lab-01",
+  "confidentiality": 3,
+  "integrity": 3,
+  "availability": 3,
+  "cia_total": 9,
+  "asset_grade": "상",
+  "importance_value": 3,
+  "basis": "소담상점 업무 특성 및 실제 쇼핑몰 운영을 가정한 시나리오를 기반으로 CIA 업무 영향도를 평가함. 실제 환경은 테스트 데이터 사용."
+}

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/scans/*.json
+data/analyses/*.json
+!data/reference/*.json
+
+backend.log
+tests/*.png
