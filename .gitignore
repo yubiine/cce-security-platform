@@ -1,0 +1,7 @@
+.DS_Store
+backup-*/
+backend/engines/backups/
+.env
+.env.*
+*.pem
+*.key
